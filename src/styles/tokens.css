@@ -15,19 +15,19 @@
   --font-script: 'Pinyon Script', 'Snell Roundhand', cursive;
 
   /* Display type: uppercase, very tight. Sizes scale with the viewport. */
-  --display-xl: clamp(3.25rem, 14.2vw, 16rem); /* hero: widest line must fit */
-  --display-l: clamp(3.25rem, 11vw, 11rem); /* section titles */
-  --display-m: clamp(2.25rem, 6.4vw, 6.5rem); /* case titles, statements */
-  --display-s: clamp(1.25rem, 2.2vw, 2rem); /* traits */
+  --display-xl: clamp(2.5rem, 9.5vw, 10rem); /* hero */
+  --display-l: clamp(2.25rem, 7vw, 7rem); /* section titles */
+  --display-m: clamp(1.75rem, 4.2vw, 4.25rem); /* case titles, statements */
+  --display-s: clamp(1rem, 1.5vw, 1.35rem); /* traits, lists */
   --display-tracking: -0.065em;
-  --display-leading: 0.84;
+  --display-leading: 0.88;
 
-  --text-l: clamp(1.25rem, 2vw, 1.75rem); /* about paragraph */
+  --text-l: clamp(1.05rem, 1.3vw, 1.2rem); /* paragraphs */
   --text-m: 1rem;
-  --text-s: 0.8125rem; /* labels, small print */
+  --text-s: 0.75rem; /* labels, small print */
 
   --gutter: clamp(1rem, 2.2vw, 2rem);
-  --section: clamp(6rem, 14vw, 13rem); /* vertical rhythm between sections */
+  --section: clamp(5rem, 11vw, 10rem); /* vertical rhythm between sections */
   --radius: 10px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

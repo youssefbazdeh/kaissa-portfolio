@@ -1,87 +1,197 @@
 ---
 import site from '../data/site.json';
 import Media from './Media.astro';
+
 const photo = site.aboutPhoto;
+const [opening, ...story] = site.bio;
+const c = site.contact;
+const base = import.meta.env.BASE_URL;
 ---
 
-<section id="about" class="about wrap section">
-  <div class="about-side">
-    <h2 class="label">The story</h2>
-    {photo && (
-      <figure class="polaroid" data-fade>
-        <div class="polaroid-media">
-          <Media media={{ image: photo.image, alt: photo.alt, label: 'Photo coming' }} tone="#c9b9a6" />
-        </div>
-        {photo.caption && <figcaption>{photo.caption}</figcaption>}
-      </figure>
-    )}
-    {site.awards.length > 0 && (
-      <div class="awards">
-        <h3 class="label">Some awards</h3>
-        <ul>{site.awards.map((a) => <li>{a}</li>)}</ul>
+<section id="about" class="about wrap">
+  {photo && (
+    <figure class="polaroid" data-fade>
+      <div class="polaroid-media">
+        <Media media={{ image: photo.image, alt: photo.alt, label: 'Photo coming' }} tone="#c9b9a6" eager />
       </div>
-    )}
-  </div>
-  <div class="about-main">
-    <div class="about-body" data-fade>
-      {site.bio.map((p) => <p>{p}</p>)}
-    </div>
-    {site.skills?.length > 0 && (
-      <div class="skills" data-fade>
-        <h3 class="label">Skills</h3>
-        <ul>{site.skills.map((s) => <li>{s}</li>)}</ul>
-      </div>
-    )}
+      {photo.caption && <figcaption>{photo.caption}</figcaption>}
+    </figure>
+  )}
+
+  <div class="story" data-fade>
+    <p class="opening">{opening}</p>
+    {story.map((p) => <p>{p}</p>)}
   </div>
 </section>
 
+<section class="cv wrap section" aria-label="Experience, education and skills">
+  {site.experience?.length > 0 && (
+    <div class="cv-group" data-fade>
+      <h2 class="label">Some places I've been</h2>
+      <ol class="cv-rows">
+        {site.experience.map((e) => (
+          <li>
+            <span class="period">{e.period}</span>
+            <span class="place">{e.place}</span>
+            <span class="role">{e.role}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+
+  {site.education?.length > 0 && (
+    <div class="cv-group" data-fade>
+      <h2 class="label">Education</h2>
+      <ol class="cv-rows">
+        {site.education.map((e) => (
+          <li>
+            <span class="period">{e.period}</span>
+            <span class="place">{e.role}</span>
+            <span class="role">{e.place}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+
+  {site.languages?.length > 0 && (
+    <div class="cv-group" data-fade>
+      <h2 class="label">Languages</h2>
+      <ul class="langs">
+        {site.languages.map((l) => (
+          <li><span class="lang">{l.name}</span><span class="level">{l.level}</span></li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  {site.skills?.length > 0 && (
+    <div class="cv-group" data-fade>
+      <h2 class="label">Skills</h2>
+      <ul class="skills">{site.skills.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  )}
+
+  {(c.email || c.phone) && (
+    <div class="cv-group" data-fade>
+      <h2 class="label">Get in touch</h2>
+      <ul class="touch">
+        {c.email && <li><span class="period">Email</span><a href={`mailto:${c.email}`}>{c.email}</a></li>}
+        {c.phone && <li><span class="period">Phone</span><a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a></li>}
+        <li><span class="period">Or</span><a href={`${base}contact/`}>Say hi on the contact page →</a></li>
+      </ul>
+    </div>
+  )}
+</section>
+
 <style>
+  /* ---------- Photo + story ---------- */
   .about {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: var(--gutter);
+    justify-items: center;
+    gap: clamp(3rem, 6vw, 5rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
   }
-  .about-side { display: grid; align-content: start; gap: 2rem; }
   .polaroid {
     margin: 0;
-    width: min(100%, 17rem);
-    padding: 0.75rem 0.75rem 0;
+    width: clamp(16rem, 34vw, 27rem);
+    padding: clamp(0.8rem, 1.2vw, 1.1rem) clamp(0.8rem, 1.2vw, 1.1rem) 0;
     background: #fff;
-    box-shadow: 0 18px 40px -18px rgba(0, 30, 110, 0.35), 0 0 0 1px var(--line);
+    box-shadow: 0 30px 60px -28px rgba(0, 30, 110, 0.45), 0 0 0 1px var(--line);
     transform: rotate(-3deg);
-    transition: transform 0.5s var(--ease-out);
+    transition: transform 0.6s var(--ease-out);
   }
   .polaroid:hover { transform: rotate(0deg) scale(1.02); }
   .polaroid-media { aspect-ratio: 1; overflow: hidden; }
   .polaroid figcaption {
-    padding: 0.7rem 0 0.9rem;
+    padding: 0.9rem 0 1.1rem;
     text-align: center;
     font-family: var(--font-script);
-    font-size: 1.6rem;
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
     line-height: 1;
   }
-  .awards ul { margin-top: 0.75rem; font-size: var(--text-s); display: grid; gap: 0.25rem; }
-  .about-main { display: grid; align-content: start; gap: 3rem; }
-  .about-body {
+
+  .story {
     display: grid;
     gap: 1.1em;
+    max-width: 62ch;
     font-size: var(--text-l);
     font-weight: 500;
-    line-height: 1.22;
-    letter-spacing: -0.02em;
-    max-width: 38ch;
+    line-height: 1.6;
   }
-  .skills { display: grid; gap: 1rem; }
-  .skills ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .opening {
+    font-size: var(--display-s);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  /* ---------- CV ---------- */
+  .cv { display: grid; gap: clamp(2.5rem, 4vw, 3.5rem); }
+  .cv-group {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--gutter);
+    align-items: start;
+  }
+  .cv-group > .label { padding-top: 1.05rem; }
+  .cv-rows, .touch { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .cv-rows li {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 0.15rem 1.5rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .period {
+    grid-row: span 2;
+    font-size: var(--text-s);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.2em;
+  }
+  .place { font-weight: 600; text-transform: uppercase; letter-spacing: -0.01em; }
+  .role { color: var(--muted); }
+
+  .langs { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); border-top: 1px solid var(--line); }
+  .langs li {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem 1rem 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .lang { font-weight: 600; text-transform: uppercase; }
+  .level { font-size: var(--text-s); text-transform: uppercase; color: var(--muted); }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.75rem; }
   .skills li {
-    padding: 0.5rem 0.95rem;
+    padding: 0.45rem 0.9rem;
     border: 1px solid var(--accent);
     border-radius: 999px;
     font-size: var(--text-s);
     font-weight: 600;
     text-transform: uppercase;
   }
+
+  .touch li {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1.5rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .touch .period { grid-row: auto; }
+  .touch a { font-weight: 600; overflow-wrap: anywhere; transition: opacity 0.2s; }
+  .touch a:hover { opacity: 0.6; }
+
   @media (max-width: 760px) {
-    .about { grid-template-columns: 1fr; }
+    .cv-group { grid-template-columns: 1fr; gap: 0.75rem; }
+    .cv-group > .label { padding-top: 0; }
+    .cv-rows li, .touch li { grid-template-columns: 1fr; gap: 0.25rem; }
+    .period { grid-row: auto; }
   }
 </style>

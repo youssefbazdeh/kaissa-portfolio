@@ -11,9 +11,10 @@
   "seoDescription": "Creative, copywriter and part-time content creator helping brands feel human and alive.",
   "bioLead": "Creative, part-time content creator and a weirdo.",
   "bio": [
-    "Hi! I'm Oumaima Kaissa (everyone just calls me Kaissa). As a kid, my mom used to say that I had a \"tricky way\" of talking about things. She just loved my stories.",
-    "Years later, here I am, using that very same superpower to help brands feel human and alive. Over the past few years, I've tried a bit of everything: content creation, social media, branding, strategy and copywriting. Each time, my favourite part was always the same: finding the soul of the story.",
-    "I'm currently looking for my next creative adventure, so if you're hiring (or just curious), let's talk."
+    "Hi! I'm Oumaima Kaissa (though everyone just calls me Kaissa).",
+    "Growing up, my mom used to say I had a \"tricky way\" of explaining things. What she really meant was that I knew how to turn everyday moments into a good story: a habit I've since turned into a career in marketing and advertising.",
+    "Rather than sticking to one lane, I've spent the last few years learning how an idea travels from start to finish: working across strategy, branding, social media, copywriting, and account management. And my favorite part stayed the same every time: finding the soul of the story, and telling it.",
+    "Now, I'm looking for my next creative adventure, a place where I can put my experience and ideas to work. I'm always ready to learn, take initiative, and bring fresh perspectives to the table. If you're hiring (or just curious), let's talk!"
   ],
   "awards": [],
   "traits": [
@@ -81,9 +82,10 @@
       "Stories worth telling",
       "And much more"
     ],
-    "email": "",
+    "email": "oumaimakaissa9@gmail.com",
     "linkedin": "",
-    "pageKicker": "Say hi"
+    "pageKicker": "Say hi",
+    "phone": "+49 170 8870536"
   },
   "skills": [
     "Content creation",
@@ -97,5 +99,52 @@
     "image": "/media/about/kaissa-child.jpg",
     "alt": "Kaissa as a child holding a white teddy bear",
     "caption": "Hey there!"
-  }
+  },
+  "experience": [
+    {
+      "period": "Jan 2025 – Apr 2026",
+      "place": "OPPO Tunisie",
+      "role": "Digital Manager"
+    },
+    {
+      "period": "Jul 2023 – Jan 2025",
+      "place": "TBWA / Point Carré",
+      "role": "Social Media Manager / Digital Account"
+    },
+    {
+      "period": "Jun 2022 – Jun 2023",
+      "place": "Antigone Creative Agency",
+      "role": "Strategic Planner"
+    }
+  ],
+  "education": [
+    {
+      "period": "2024 – present",
+      "place": "ISG Tunis",
+      "role": "Master's in Research Marketing"
+    },
+    {
+      "period": "2019 – 2022",
+      "place": "ISG Tunis",
+      "role": "Bachelor's Degree in Marketing"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Arabic",
+      "level": "Native"
+    },
+    {
+      "name": "French",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Fluent"
+    },
+    {
+      "name": "German",
+      "level": "Intermediate"
+    }
+  ]
 }
