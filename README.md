@@ -69,3 +69,29 @@ Search the content files for `[Coming]`, `[Intro coming]`, `[Role coming]` and `
 `@lobehub/fluent-emoji-3d` package) with a white die-cut edge added. To add one: save any
 transparent PNG/WebP in `public/stickers/`, then add `{ "label": "...", "sticker": "stickers/<file>.webp" }`
 to `traits` in `site.json`. Placement (side, tilt, size) is picked automatically in `Traits.astro`.
+
+## Case-study structure (v2)
+
+Each project file in `src/content/projects/` follows the same order:
+
+1. `cover`: the first picture (`coverBg` pads a square picture with a colour band)
+2. Header band: `title`, `tagline`, `intro`, `meta` (My role, Agency, Momentum…) and `logo`
+3. `sections`: the slides, in order
+
+`category: creative` puts a project in **A / Creative & Copywriting**, `category: social` in
+**B / Social media & Content creation**. `alternate: true` alternates accent and white slides.
+
+| Slide type | Use for |
+|---|---|
+| `text` | Heading + paragraphs (`big` for one oversized line, `align: center`) |
+| `columns` | 2–3 texts side by side, pictures underneath |
+| `split` | Text beside a picture or video |
+| `list` | Bold label + text rows (e.g. The execution) |
+| `stats` | Key figures with notes and source |
+| `reels` | Facebook / Instagram Reels as poster cards with view/like/comment stats |
+| `posts` | Instagram carousels: click a post to swipe its slides and read the translation |
+| `swipe` | A sideways-scrolling row of posts |
+| `cards` | Small titled cards (e.g. brands) |
+| `media-grid` | Grid of pictures / videos |
+
+In any text, `**bold**` and `*italic*` work, and a blank line starts a new paragraph.

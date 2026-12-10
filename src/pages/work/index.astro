@@ -20,7 +20,7 @@ const projects = (await getCollection('projects', (p) => !p.data.draft))
       script="& stories"
       intro="Campaigns, content and events I've written, conceptualized and brought to life."
     />
-    <WorksGrid projects={projects} label="All projects" />
+    <WorksGrid projects={projects} />
     <Freestyle />
     <Archive />
   </main>

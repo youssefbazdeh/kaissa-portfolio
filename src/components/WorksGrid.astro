@@ -2,45 +2,87 @@
 import type { CollectionEntry } from 'astro:content';
 import Media from './Media.astro';
 
-interface Props { projects: CollectionEntry<'projects'>[]; label?: string; head?: boolean }
-const { projects, label = 'Selected works', head = true } = Astro.props;
+/**
+ * Selected works in two parts:
+ *   A / Creative & Copywriting      (category: creative) on the page background
+ *   B / Social media & Content      (category: social)   on a full-width accent band
+ */
+interface Props { projects: CollectionEntry<'projects'>[] }
+const { projects } = Astro.props;
 const base = import.meta.env.BASE_URL;
+
+const sort = (list: CollectionEntry<'projects'>[]) => list.sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { key: 'A', id: 'creative', title: 'Creative & Copywriting', items: sort(projects.filter((p) => p.data.category === 'creative')) },
+  { key: 'B', id: 'social', title: 'Social media & Content creation', items: sort(projects.filter((p) => p.data.category === 'social')) },
+].filter((g) => g.items.length > 0);
 ---
 
-<section id="work" class="works wrap section">
-  {head && (
-    <div class="section-head">
-      <h2 class="label">{label}</h2>
-      <span class="label">{String(projects.length).padStart(2, '0')}</span>
-    </div>
-  )}
-  <ul class="grid">
-    {projects.map((p) => (
-      <li class="tile" data-fade>
-        <a href={`${base}work/${p.id}/`} class="tile-link">
-          <div class="tile-media">
-            <Media media={p.data.cover} tone={p.data.tone} />
-            <span class="display tile-title" aria-hidden="true">
-              {(p.data.titleLines ?? [p.data.title]).map((l) => <span>{l}</span>)}
-            </span>
-            <span class="tile-cta">View case →</span>
-          </div>
-          <div class="tile-meta">
-            <span class="label">{p.data.client}</span>
-            <span class="tile-name">{p.data.title}</span>
-            <span class="tile-role">{p.data.role}</span>
-          </div>
-        </a>
-      </li>
-    ))}
-  </ul>
-</section>
+<div id="work" class="works">
+  {groups.map((g) => (
+    <section class:list={['group', `group-${g.id}`]} aria-labelledby={`group-${g.id}`}>
+      <div class="wrap">
+        <header class="group-head" data-fade>
+          <span class="group-key" aria-hidden="true">{g.key}</span>
+          <h2 id={`group-${g.id}`} class="group-title">{g.title}</h2>
+          <span class="group-count">{String(g.items.length).padStart(2, '0')} projects</span>
+        </header>
+        <ul class="grid">
+          {g.items.map((p) => (
+            <li class="tile" data-fade>
+              <a href={`${base}work/${p.id}/`} class="tile-link">
+                <div class="tile-media">
+                  <Media media={p.data.thumb ?? p.data.cover ?? { label: p.data.client }} tone={p.data.tone} />
+                  <span class="display tile-title" aria-hidden="true">
+                    {(p.data.titleLines ?? [p.data.title]).map((l) => <span>{l}</span>)}
+                  </span>
+                  <span class="tile-cta">View case →</span>
+                </div>
+                <div class="tile-meta">
+                  <span class="tile-client">{p.data.client}</span>
+                  <span class="tile-role">{p.data.role}</span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</div>
 
 <style>
+  .group { padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .group-social { background: var(--accent); color: #fff; }
+  .group-social .tile-cta { color: var(--accent); }
+
+  .group-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0 clamp(0.75rem, 2vw, 1.5rem);
+    padding-bottom: 1rem;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-bottom: 2px solid currentColor;
+  }
+  .group-key {
+    font-family: var(--font-script);
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.8;
+  }
+  .group-title {
+    font-size: clamp(1.25rem, 2.4vw, 2.2rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .group-count { font-size: var(--text-s); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+
   .grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 3rem var(--gutter);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem var(--gutter);
   }
   .tile-media {
     position: relative;
@@ -48,23 +90,28 @@ const base = import.meta.env.BASE_URL;
     border-radius: var(--radius);
     overflow: hidden;
   }
-  .tile-media :global(.media) {
-    transition: transform 0.9s var(--ease-out);
-  }
+  .group-social .tile-media { aspect-ratio: 1; }
+  .tile-media :global(.media) { transition: transform 0.9s var(--ease-out); }
   .tile-link:hover .tile-media :global(.media) { transform: scale(1.045); }
+  .tile-media::after {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+    pointer-events: none;
+  }
   .tile-title {
     position: absolute;
-    inset: auto 1.25rem 1.1rem 1.25rem;
+    inset: auto 1.1rem 1rem 1.1rem;
     z-index: 2;
     display: grid;
     color: #fff;
-    font-size: clamp(1.3rem, 2.3vw, 2.3rem);
-    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
+    font-size: clamp(1.15rem, 2vw, 1.9rem);
   }
   .tile-cta {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 0.9rem;
+    right: 0.9rem;
     z-index: 2;
     padding: 0.45rem 0.8rem;
     border-radius: 999px;
@@ -80,15 +127,18 @@ const base = import.meta.env.BASE_URL;
   .tile-link:hover .tile-cta,
   .tile-link:focus-visible .tile-cta { opacity: 1; transform: none; }
   .tile-meta {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.2rem 1rem;
-    margin-top: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.8rem;
     font-size: var(--text-s);
+    text-transform: uppercase;
   }
-  .tile-name { grid-column: 1; font-weight: 600; text-transform: uppercase; }
-  .tile-role { grid-column: 2; grid-row: 1 / span 2; align-self: start; color: var(--muted); text-transform: uppercase; }
+  .tile-client { font-weight: 600; }
+  .tile-role { opacity: 0.7; text-align: right; }
   @media (max-width: 760px) {
-    .grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .group-head { grid-template-columns: auto minmax(0, 1fr); }
+    .group-count { grid-column: 2; }
   }
 </style>
