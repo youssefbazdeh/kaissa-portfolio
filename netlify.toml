@@ -1,0 +1,8 @@
+# Netlify build settings (read automatically when the site is linked to this repo).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Astro 7 needs Node 22 or newer.
+  NODE_VERSION = "22"
