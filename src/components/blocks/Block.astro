@@ -27,14 +27,43 @@ const repeated = b.type === 'repeat-word-band' ? Array(6).fill(b.word).join('  '
       <span class="pip p1">♠</span><span class="pip p2">♦</span>
     </div>
   )}
+  {b.decor === 'royal' && (
+    <div class="royal" aria-hidden="true">
+      <img class="rc rc-k" src={src('/media/ysir/card-king.png')} alt="" loading="lazy" />
+      <img class="rc rc-q" src={src('/media/ysir/card-queen.png')} alt="" loading="lazy" />
+      <img class="rc rc-j" src={src('/media/ysir/card-jack.png')} alt="" loading="lazy" />
+      <span class="suit s1">♥</span><span class="suit s2">♠</span><span class="suit s3">♦</span><span class="suit s4">♣</span>
+    </div>
+  )}
 
   <div class="wrap slide-in">
-    {b.type === 'text' && (
+    {b.type === 'text' && !b.table && (
       <div class:list={['txt', b.align === 'center' && 'center']} data-fade>
         {b.heading && <h2 class="s-head" set:html={inline(b.heading)} />}
         {b.big && <p class="big" dir="auto">{b.big}</p>}
         {b.subheading && <h3 class="s-sub" set:html={inline(b.subheading)} />}
         <div class="body" set:html={paragraphs(b.body)} />
+      </div>
+    )}
+
+    {b.type === 'text' && b.table && (
+      <div class="with-table">
+        <div class="txt" data-fade>
+          {b.heading && <h2 class="s-head" set:html={inline(b.heading)} />}
+          {b.subheading && <h3 class="s-sub" set:html={inline(b.subheading)} />}
+          <div class="body" set:html={paragraphs(b.body)} />
+        </div>
+        <div class="fig-table" data-fade>
+          <table>
+            <thead><tr>{b.table.columns.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
+            <tbody>
+              {b.table.rows.map((r: string[]) => (
+                <tr>{r.map((c: string, k: number) => (k === 0 ? <th scope="row">{c}</th> : <td class:list={[k === 1 && 'fig']}>{c}</td>))}</tr>
+              ))}
+            </tbody>
+          </table>
+          {b.table.source && <p class="source">{b.table.source}</p>}
+        </div>
       </div>
     )}
 
@@ -65,9 +94,20 @@ const repeated = b.type === 'repeat-word-band' ? Array(6).fill(b.word).join('  '
           {b.heading && <h2 class="s-head" set:html={inline(b.heading)} />}
           <div class="body" set:html={paragraphs(b.body)} />
         </div>
-        <div class="split-media" style={`--ratio:${b.ratio}`} data-fade>
-          <Media media={b.media} tone={tone} />
-        </div>
+        {b.translate ? (
+          <button type="button" class="split-media tr" style={`--ratio:${b.ratio}`} data-translate aria-pressed="false" data-fade>
+            <Media media={b.media} tone={tone} />
+            <span class="tr-hint" aria-hidden="true">Hover or tap to translate</span>
+            <span class="tr-panel">
+              <span class="tr-orig" lang="fr">{b.translate.original}</span>
+              <span class="tr-trans">{b.translate.translation}</span>
+            </span>
+          </button>
+        ) : (
+          <div class="split-media" style={`--ratio:${b.ratio}`} data-fade>
+            <Media media={b.media} tone={tone} />
+          </div>
+        )}
       </div>
     )}
 
@@ -75,11 +115,28 @@ const repeated = b.type === 'repeat-word-band' ? Array(6).fill(b.word).join('  '
       <div class="list" data-fade>
         {b.heading && <h2 class="s-head" set:html={inline(b.heading)} />}
         {b.lead && <p class="lead" set:html={inline(b.lead)} />}
-        <ul>
-          {b.items.map((it: any) => (
-            <li><strong>{it.label}</strong><span set:html={inline(it.text)} /></li>
-          ))}
-        </ul>
+        {b.items.length > 0 && (
+          <ul>
+            {b.items.map((it: any) => (
+              <li><strong>{it.label}</strong><span set:html={inline(it.text)} /></li>
+            ))}
+          </ul>
+        )}
+        {b.bullets.length > 0 && (
+          <ul class="bullets">
+            {b.bullets.map((t: string) => <li set:html={inline(t)} />)}
+          </ul>
+        )}
+      </div>
+    )}
+    {b.type === 'list' && b.media.length > 0 && (
+      <div class="list-media" style={`--n:${b.media.length};--ratio:${b.mediaRatio}`}>
+        {b.media.map((m: any) => (
+          <figure data-fade>
+            <div class="cell"><Media media={m} tone={tone} /></div>
+            {m.caption && <figcaption>{m.caption}</figcaption>}
+          </figure>
+        ))}
       </div>
     )}
 
@@ -100,22 +157,33 @@ const repeated = b.type === 'repeat-word-band' ? Array(6).fill(b.word).join('  '
     )}
 
     {b.type === 'reels' && (
-      <div class="reels-wrap">
+      <div class:list={['reels-wrap', `rl-${b.layout}`]} data-swipe={b.layout === 'swipe' ? '' : undefined}>
         {(b.heading || b.body) && (
           <div class="txt" data-fade>
             {b.heading && <h2 class="s-head" set:html={inline(b.heading)} />}
             {b.body && <div class="body" set:html={paragraphs(b.body)} />}
           </div>
         )}
-        <ul class="reels" style={`--n:${b.items.length}`}>
+        {b.layout === 'swipe' && (
+          <div class="swipe-nav reels-nav">
+            <button type="button" data-prev aria-label="Previous video">←</button>
+            <button type="button" data-next aria-label="Next video">→</button>
+          </div>
+        )}
+        <ul class="reels" style={`--n:${b.items.length}`} data-track={b.layout === 'swipe' ? '' : undefined} tabindex={b.layout === 'swipe' ? 0 : undefined}>
           {b.items.map((r: any) => (
             <li class="reel" data-fade>
-              <a class="reel-card" href={r.url} target="_blank" rel="noopener" style={`--tone:${tone}`}>
-                {r.poster ? <img src={src(r.poster)} alt="" loading="lazy" decoding="async" /> : <span class="reel-bg" aria-hidden="true" />}
-                <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
-                <span class="reel-title">{r.title}</span>
-                <span class="reel-link">Watch on Facebook ↗</span>
-              </a>
+              {(() => {
+                const Tag = r.url ? 'a' : 'div';
+                return (
+                  <Tag class="reel-card" href={r.url} target={r.url ? '_blank' : undefined} rel={r.url ? 'noopener' : undefined} style={`--tone:${tone}`}>
+                    {r.poster ? <img src={src(r.poster)} alt="" loading="lazy" decoding="async" /> : <span class="reel-bg" aria-hidden="true" />}
+                    {r.url && <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>}
+                    <span class="reel-title">{r.title}</span>
+                    {r.url && <span class="reel-link">Watch on {r.platform} ↗</span>}
+                  </Tag>
+                );
+              })()}
               {r.stats.length > 0 && (
                 <table class="reel-stats">
                   <thead><tr><th scope="col"><span class="vh">Platform</span></th><th scope="col">Views</th><th scope="col">Likes</th><th scope="col">Comments</th></tr></thead>
@@ -279,6 +347,11 @@ const repeated = b.type === 'repeat-word-band' ? Array(6).fill(b.word).join('  '
     });
   });
 
+  // Tap-to-translate pictures (hover handles it on desktop).
+  document.querySelectorAll<HTMLButtonElement>('[data-translate]').forEach((btn) => {
+    btn.addEventListener('click', () => btn.setAttribute('aria-pressed', String(btn.getAttribute('aria-pressed') !== 'true')));
+  });
+
   // Prev / next buttons for swipe rows.
   document.querySelectorAll<HTMLElement>('[data-swipe]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-track]');
@@ -316,7 +389,7 @@ const repeated = b.type === 'repeat-word-band' ? Array(6).fill(b.word).join('  '
   .s-sub { font-size: var(--text-l); font-weight: 600; margin: 1.25rem 0 0.75rem; }
   .body { display: grid; gap: 0.9em; font-size: var(--text-l); line-height: 1.65; }
   .body :global(strong) { font-weight: 700; }
-  .txt { max-width: 64ch; }
+  .txt { max-width: 68ch; margin-inline: auto; }
   .txt.center { margin-inline: auto; text-align: center; }
   .big {
     font-size: clamp(2.6rem, 6vw, 5.5rem);
@@ -352,9 +425,69 @@ const repeated = b.type === 'repeat-word-band' ? Array(6).fill(b.word).join('  '
   .split-media { aspect-ratio: var(--ratio); border-radius: var(--radius); overflow: hidden; max-height: 80vh; }
 
   /* ---------- List ---------- */
-  .list { max-width: 72ch; }
-  .list ul { display: grid; border-top: 1px solid var(--s-line); margin-top: 1.5rem; }
-  .list li {
+  .list { max-width: 72ch; margin-inline: auto; }
+  .list > .s-head, .list > .lead { text-align: center; }
+  .list .bullets { display: grid; border: 0; gap: 0.9rem; margin-top: 1.5rem; padding-left: 1.2rem; list-style: disc; font-size: var(--text-l); line-height: 1.6; }
+  .bullets li::marker { color: currentColor; }
+  .list-media {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 17rem));
+    justify-content: center;
+    gap: var(--gutter);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  .list-media .cell { aspect-ratio: var(--ratio); }
+
+  /* ---------- Text + table ---------- */
+  .with-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .with-table .txt { margin: 0; }
+  .fig-table table { width: 100%; border-collapse: collapse; font-size: var(--text-m); line-height: 1.45; }
+  .fig-table thead th { font-size: var(--text-s); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; text-align: left; padding: 0 0.75rem 0.75rem 0; border-bottom: 2px solid currentColor; }
+  .fig-table tbody th, .fig-table td { padding: 1rem 0.75rem 1rem 0; border-bottom: 1px solid var(--s-line); text-align: left; vertical-align: top; }
+  .fig-table tbody th { font-weight: 600; }
+  .fig-table .fig { font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Translate overlay ---------- */
+  .split-media.tr { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: #fff; cursor: help; font: inherit; text-align: left; }
+  .tr-hint {
+    position: absolute; left: 0.75rem; bottom: 0.75rem; z-index: 2;
+    padding: 0.45rem 0.8rem; border-radius: 999px; background: #fff; color: #111;
+    font-size: var(--text-s); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;
+    transition: opacity 0.25s;
+  }
+  .tr-panel {
+    position: absolute; inset: 0; z-index: 3; display: grid; align-content: center; gap: 1rem;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: rgba(20, 8, 20, 0.82); backdrop-filter: blur(3px);
+    opacity: 0; transition: opacity 0.35s var(--ease-out);
+  }
+  .tr-orig { font-weight: 700; font-size: var(--text-l); line-height: 1.45; }
+  .tr-orig::before, .tr-trans::before { display: block; margin-bottom: 0.3rem; font-size: var(--text-s); font-weight: 600; letter-spacing: 0.06em; opacity: 0.65; }
+  .tr-orig::before { content: 'FR'; }
+  .tr-trans::before { content: 'EN'; }
+  .tr-trans { font-size: var(--text-l); line-height: 1.55; }
+  .tr[aria-pressed='true'] .tr-panel { opacity: 1; }
+  .tr[aria-pressed='true'] .tr-hint { opacity: 0; }
+  @media (hover: hover) {
+    .tr:hover .tr-panel, .tr:focus-visible .tr-panel { opacity: 1; }
+    .tr:hover .tr-hint { opacity: 0; }
+  }
+
+  /* ---------- Royal cards decor ---------- */
+  .royal { position: absolute; inset: 0; pointer-events: none; }
+  .rc { position: absolute; width: clamp(5.5rem, 11vw, 10rem); height: auto; border-radius: 8px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.45); }
+  .rc-k { top: 8%; left: 5%; transform: rotate(-14deg); }
+  .rc-j { bottom: 6%; left: 15%; transform: rotate(9deg); width: clamp(4.5rem, 8vw, 7.5rem); }
+  .rc-q { top: 50%; right: 6%; transform: translateY(-50%) rotate(12deg); }
+  .suit { position: absolute; font-size: clamp(1.4rem, 2.6vw, 2.4rem); opacity: 0.35; }
+  .s1 { bottom: 12%; left: 4%; transform: rotate(-10deg); }
+  .s2 { top: 8%; left: 42%; transform: rotate(8deg); }
+  .s3 { bottom: 10%; left: 36%; transform: rotate(-6deg); }
+  .s4 { top: 46%; right: 2.5%; transform: rotate(14deg); }
+  .decor-royal .slide-in { padding-block: clamp(2rem, 5vw, 4rem); }
+  .decor-royal .txt { max-width: 52ch; }
+  .list ul:not(.bullets) { display: grid; border-top: 1px solid var(--s-line); margin-top: 1.5rem; }
+  .list ul:not(.bullets) li {
     display: grid;
     grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
     gap: 0.4rem 2rem;
@@ -375,7 +508,26 @@ const repeated = b.type === 'repeat-word-band' ? Array(6).fill(b.word).join('  '
 
   /* ---------- Reels ---------- */
   .reels-wrap { display: grid; gap: clamp(2rem, 4vw, 3rem); }
-  .reels { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 20rem)); gap: var(--gutter); }
+  .reels { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 20rem)); gap: var(--gutter); justify-content: center; }
+  .rl-stack .txt { text-align: left; }
+  /* Text left, reels right. */
+  .rl-side { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); }
+  .rl-side .txt { margin: 0; }
+  .rl-side .reels { grid-template-columns: repeat(var(--n), clamp(12.5rem, 19vw, 17rem)); }
+  .rl-side .reel-stats th, .rl-side .reel-stats td { padding-inline: 0.25rem; }
+  /* Sideways-scrolling row. */
+  .rl-swipe { position: relative; }
+  .rl-swipe .reels {
+    display: flex;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.75rem;
+    scrollbar-width: thin;
+  }
+  .rl-swipe .reel { flex: 0 0 clamp(13rem, 22vw, 18rem); scroll-snap-align: start; }
+  .rl-swipe .reel-card { aspect-ratio: var(--r, 9 / 16); }
+  .reels-nav { justify-self: end; margin-bottom: -1rem; }
   .reel { display: grid; gap: 1rem; align-content: start; }
   .reel-card {
     position: relative;
@@ -519,8 +671,10 @@ const repeated = b.type === 'repeat-word-band' ? Array(6).fill(b.word).join('  '
     padding-bottom: 0.75rem;
     scrollbar-width: thin;
   }
+  /* Same height for every post, width follows the ratio (square, 4:5, phone screens...). */
   .swipe-item {
-    flex: 0 0 clamp(14rem, 26vw, 21rem);
+    flex: 0 0 auto;
+    height: clamp(20rem, 34vw, 32rem);
     aspect-ratio: var(--ratio);
     border-radius: var(--radius);
     overflow: hidden;
@@ -563,8 +717,12 @@ const repeated = b.type === 'repeat-word-band' ? Array(6).fill(b.word).join('  '
     .cols, .cols-media, .split, .cards { grid-template-columns: minmax(0, 1fr); }
     .split.reverse .txt { order: 0; }
     .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .list li { grid-template-columns: minmax(0, 1fr); }
-    .reels { grid-template-columns: minmax(0, 1fr); }
+    .list ul:not(.bullets) li { grid-template-columns: minmax(0, 1fr); }
+    .reels, .rl-side .reels { grid-template-columns: minmax(0, 1fr); }
+    .rl-side { grid-template-columns: minmax(0, 1fr); }
+    .with-table { grid-template-columns: minmax(0, 1fr); }
+    .list-media { grid-template-columns: minmax(0, 1fr); }
+    .rc { width: 4.5rem; opacity: 0.5; }
     .band-media { width: calc(100vw - 2 * var(--gutter)); }
     .grid { grid-template-columns: minmax(0, 1fr); }
   }

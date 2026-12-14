@@ -15,6 +15,7 @@ intro: >-
 meta:
   - { label: "My role", value: "Event conceptualizer" }
   - { label: "Occasion", value: "The launch of a new Cupra space" }
+logo: /logos/cupra.svg
 sections:
   - type: media-grid
     columns: 2

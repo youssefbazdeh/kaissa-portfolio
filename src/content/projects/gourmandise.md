@@ -7,8 +7,9 @@ role: Copywriter
 order: 1
 tone: "#27794a"
 cover:
-  image: /media/gourmandise/cover.jpg
-  alt: "Gourmandise is my love language: a pink heart surrounded by hand-heart emojis on green"
+  image: /media/gourmandise/cover-love.jpg
+  alt: "Gourmandise is my love language: a red heart beside rows of hand-heart emojis on yellow"
+coverRatio: "2048 / 758"
 thumb:
   image: /media/gourmandise/buche.jpg
   alt: "Chocolate Yule log on a yellow and orange background"

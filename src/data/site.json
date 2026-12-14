@@ -4,8 +4,7 @@
   "role": "Creative Copywriter",
   "heroLines": [
     "I'M KAISSA.",
-    "A CREATIVE",
-    "COPYWRITER"
+    "A CREATIVE"
   ],
   "heroScript": "& a weirdo",
   "seoDescription": "Creative, copywriter and part-time content creator helping brands feel human and alive.",
@@ -117,6 +116,23 @@
       "role": "Strategic Planner"
     }
   ],
+  "freelance": [
+    {
+      "period": "2024 – 2026",
+      "place": "Phénomènes Joyeux",
+      "role": "SMM & CC for some of Tunisia's standout nightclubs, bars, and luxury restaurants."
+    },
+    {
+      "period": "2024 – 2026",
+      "place": "Various Clients | Beauty, Food & Beverage, Fashion",
+      "role": "Copywriter & Concept developer"
+    },
+    {
+      "period": "2023 – Present",
+      "place": "Creative Direction – Events",
+      "role": "Collaborating with a DJ and music producer (Benjemy) to develop concepts and creative directions for his music and entertainment projects."
+    }
+  ],
   "education": [
     {
       "period": "2024 – present",
@@ -146,5 +162,11 @@
       "name": "German",
       "level": "Intermediate"
     }
-  ]
+  ],
+  "heroLead": "Whether it's crafting a concept, shaping a strategy or creating content, I love getting my hands into every part of the creative process.",
+  "heroPhoto": {
+    "image": "/media/about/kaissa-portrait.jpg",
+    "alt": "Kaissa smiling in the sun in front of a house with green ivy",
+    "caption": "That's me!"
+  }
 }

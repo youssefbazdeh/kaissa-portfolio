@@ -22,25 +22,23 @@ meta:
   - { label: "Role", value: "Strategic Concept Development | Partnership Negotiation | Project Management" }
 logo: /logos/oppo.svg
 sections:
-  - type: text
-    heading: "The Problematic"
-    body: |-
-      In Tunisia, OPPO was often associated with affordable smartphones, a brand for budget-conscious consumers. While the brand offered high-end devices with advanced camera capabilities, this side of OPPO wasn't part of how many people perceived it.
+  - type: columns
+    intro: "From price to product value."
+    items:
+      - heading: "The problematic"
+        body: |-
+          In Tunisia, OPPO was often associated with affordable smartphones, a brand for budget-conscious consumers. **While the brand offered high-end devices with advanced camera capabilities, this side of OPPO wasn't part of how many people perceived it.**
 
-      The challenge was to break away from this perception, elevate the brand's image and make OPPO a credible consideration for consumers looking at premium smartphones, alongside established players like Apple and Samsung.
+          The challenge was to break away from this perception, elevate the brand's image and make OPPO a credible consideration for consumers looking at premium smartphones, alongside established players like Apple and Samsung.
 
-      We needed to shift the conversation from price to product value, and more specifically, to camera quality.
-
-  - type: text
-    heading: "The Idea"
-    body: "**Instead of telling people how good OPPO cameras were, we invited them to prove it.**"
-
-  - type: text
-    subheading: "A Strategic Choice of Timing & Platform"
-    body: >-
-      In Tunisia, Ramadan is one of the biggest television moments of the year. As families gather
-      around the screen and prime-time viewership intensifies, TV becomes one of the most powerful
-      platforms for brands to reach a wide audience and create meaningful connections.
+          We needed to shift the conversation from price to product value, and more specifically, to camera quality.
+      - heading: "The idea"
+        body: "**Instead of telling people how good OPPO cameras were, we invited them to prove it.**"
+      - heading: "A strategic choice of timing & platform"
+        body: >-
+          In Tunisia, Ramadan is one of the biggest television moments of the year. As families gather
+          around the screen and prime-time viewership intensifies, TV becomes one of the most powerful
+          platforms for brands to reach a wide audience and create meaningful connections.
 
   - type: stats
     items:
@@ -66,4 +64,23 @@ sections:
       TikTok and YouTube, through OPPO Tunisia's, the show's and the presenters' social media
       accounts. Audiences were also invited to vote for their favourite videos, turning the contest
       into an interactive experience and encouraging participation beyond the TV screen.
+
+  - type: reels
+    layout: swipe
+    items:
+      - url: https://www.facebook.com/reel/1187372400129486
+        title: "OPPO Reno15 5G with Jaafar El Guesmi"
+        poster: /media/oppo/reels/reel-1.jpg
+      - url: https://youtu.be/TTT34RKjYbM
+        title: "Monastir, through your eyes"
+        platform: YouTube
+        poster: /media/oppo/reels/reel-2.jpg
+      - url: https://youtu.be/xwgyttNCWJg
+        title: "Zaghouan, through your eyes"
+        platform: YouTube
+        poster: /media/oppo/reels/reel-3.jpg
+      - title: "Mahdia, through your eyes"
+        poster: /media/oppo/reels/reel-4.jpg
+      - title: "Episode 15: Le Kef under the snow"
+        poster: /media/oppo/reels/reel-5.jpg
 ---

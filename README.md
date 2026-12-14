@@ -78,8 +78,8 @@ Each project file in `src/content/projects/` follows the same order:
 2. Header band: `title`, `tagline`, `intro`, `meta` (My role, Agency, Momentum…) and `logo`
 3. `sections`: the slides, in order
 
-`category: creative` puts a project in **A / Creative & Copywriting**, `category: social` in
-**B / Social media & Content creation**. `alternate: true` alternates accent and white slides.
+`category: creative` puts a project in **Creative & Copywriting**, `category: social` in
+**Social media & Content creation** (three projects per row). `alternate: true` alternates accent and white slides.
 
 | Slide type | Use for |
 |---|---|
@@ -93,5 +93,11 @@ Each project file in `src/content/projects/` follows the same order:
 | `swipe` | A sideways-scrolling row of posts |
 | `cards` | Small titled cards (e.g. brands) |
 | `media-grid` | Grid of pictures / videos |
+
+Extras: `text` takes a `table` (shown to its right) and `decor: royal` (playing cards around it);
+`split` takes `translate` (hover/tap the picture to read a translation); `list` takes `bullets` and a
+`media` row; `reels` takes `layout: side | swipe`; a video with `controls: true` plays with sound.
+Header: `logo` sits in the same centred column on every project; `headInk` changes the header text
+colour (e.g. dark on yellow), `coverRatio` shows a wide cover uncropped.
 
 In any text, `**bold**` and `*italic*` work, and a blank line starts a new paragraph.

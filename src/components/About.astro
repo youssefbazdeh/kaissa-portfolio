@@ -40,6 +40,21 @@ const base = import.meta.env.BASE_URL;
     </div>
   )}
 
+  {site.freelance?.length > 0 && (
+    <div class="cv-group" data-fade>
+      <h2 class="label">The independent chapter</h2>
+      <ol class="cv-rows">
+        {site.freelance.map((e) => (
+          <li>
+            <span class="period">{e.period}</span>
+            <span class="place">{e.place}</span>
+            <span class="role">{e.role}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+
   {site.education?.length > 0 && (
     <div class="cv-group" data-fade>
       <h2 class="label">Education</h2>

@@ -31,6 +31,7 @@ sections:
     ratio: "1 / 1"
 
   - type: reels
+    layout: side
     heading: "The Execution"
     body: |-
       We brought the global campaign to the Tunisian market by putting the Galaxy Z Flip6 in the hands of familiar local personalities (an influencer and an actor with different lifestyles). Their involvement helped connect the product with the audience through local faces, lifestyles and content.
@@ -44,6 +45,7 @@ sections:
           - { platform: "Instagram", views: "7M", likes: "10.2K", comments: "91" }
 
   - type: reels
+    layout: side
     body: |-
       Alongside the launch Reel, I developed a series of social media videos and static posts featuring these 2 local public figures sharing their personal experiences with AI and how it fits into their everyday lives.
 

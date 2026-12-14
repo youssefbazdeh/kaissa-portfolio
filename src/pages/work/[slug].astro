@@ -35,11 +35,11 @@ const firstText = d.intro.split(/\n\s*\n/)[0];
   <main class="case" style={`--case-accent:${accent};--case-ink:${d.alternate ? accent : 'var(--accent)'};--tone:${d.tone}`}>
     {d.cover && (
       <div class:list={['cover', d.coverBg && 'padded']} style={d.coverBg ? `background:${d.coverBg}` : undefined}>
-        <div class="cover-media"><Media media={d.cover} tone={d.tone} eager /></div>
+        <div class="cover-media" style={d.coverRatio ? `aspect-ratio:${d.coverRatio};max-height:none` : undefined}><Media media={d.cover} tone={d.tone} eager /></div>
       </div>
     )}
 
-    <header class:list={['head', !d.cover && 'no-cover', d.alternate && 'head-light']}>
+    <header class:list={['head', !d.cover && 'no-cover', d.alternate && 'head-light']} style={d.headInk ? `--head-ink:${d.headInk}` : undefined}>
       <div class="wrap head-in">
         <div class="head-main">
           {d.client !== d.title && <span class="head-client">{d.client}</span>}
@@ -89,17 +89,19 @@ const firstText = d.intro.split(/\n\s*\n/)[0];
   .cover.padded .cover-media { aspect-ratio: 1; width: min(70vh, 86vw); max-height: none; }
 
   /* ---------- Header band (title, intro, role, logo) ---------- */
-  .head { background: var(--tone); color: #fff; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .head { background: var(--tone); color: var(--head-ink, #fff); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
   .head.no-cover { padding-top: clamp(3.5rem, 7vw, 6rem); }
   /* Alternating projects (Ysir): pink cover, then a white header with pink text. */
   .head-light { background: var(--bg); color: var(--case-accent); }
   .head-light .svg-logo { background: var(--case-accent); }
+  /* Same layout on every project: text | role, agency… | logo, the logo centred in its own column. */
   .head-in {
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr) clamp(10rem, 17vw, 15rem);
     gap: clamp(1.5rem, 4vw, 4rem);
-    align-items: start;
+    align-items: center;
   }
+  .head-main { align-self: start; }
   .head-client { font-size: var(--text-s); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
   .head-title {
     margin-top: 0.6rem;
@@ -112,16 +114,24 @@ const firstText = d.intro.split(/\n\s*\n/)[0];
   }
   .head-tag { margin-top: 0.8rem; font-size: var(--text-s); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
   .head-intro { display: grid; gap: 0.9em; margin-top: 1.4rem; max-width: 58ch; font-size: var(--text-l); line-height: 1.65; }
-  .head-meta { margin: 0; display: grid; gap: 1rem; padding-top: 0.3rem; }
+  .head-meta { grid-column: 2; margin: 0; display: grid; gap: 1rem; padding-top: 0.3rem; }
   .head-meta dt { font-size: var(--text-s); text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.7; }
   .head-meta dd { margin: 0.25rem 0 0; font-weight: 600; line-height: 1.4; }
-  .head-logo { width: clamp(6rem, 11vw, 9.5rem); padding-top: 0.3rem; }
-  .head-logo img { width: 100%; height: auto; }
-  .head-logo.round img { border-radius: 50%; }
+  .head-logo {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+  .head-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .head-logo.round img { border-radius: 50%; object-fit: cover; box-shadow: 0 14px 40px -18px rgba(0, 0, 0, 0.45); }
   .svg-logo {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 1;
+    height: 100%;
     background: #fff;
     -webkit-mask: var(--logo) center / contain no-repeat;
     mask: var(--logo) center / contain no-repeat;
@@ -135,7 +145,8 @@ const firstText = d.intro.split(/\n\s*\n/)[0];
 
   @media (max-width: 860px) {
     .head-in { grid-template-columns: minmax(0, 1fr); }
-    .head-logo { order: -1; width: 7rem; }
+    .head-meta { grid-column: auto; }
+    .head-logo { grid-column: auto; grid-row: auto; order: -1; width: 8.5rem; justify-self: start; }
     .cover-media { aspect-ratio: 16 / 9; }
   }
 </style>

@@ -4,8 +4,9 @@ import Media from './Media.astro';
 
 /**
  * Selected works in two parts:
- *   A / Creative & Copywriting      (category: creative) on the page background
- *   B / Social media & Content      (category: social)   on a full-width accent band
+ *   Creative & Copywriting      (category: creative) on the page background
+ *   Social media & Content      (category: social)   on a full-width accent band
+ * Three projects per row.
  */
 interface Props { projects: CollectionEntry<'projects'>[] }
 const { projects } = Astro.props;
@@ -23,7 +24,6 @@ const groups = [
     <section class:list={['group', `group-${g.id}`]} aria-labelledby={`group-${g.id}`}>
       <div class="wrap">
         <header class="group-head" data-fade>
-          <span class="group-key" aria-hidden="true">{g.key}</span>
           <h2 id={`group-${g.id}`} class="group-title">{g.title}</h2>
           <span class="group-count">{String(g.items.length).padStart(2, '0')} projects</span>
         </header>
@@ -58,17 +58,12 @@ const groups = [
 
   .group-head {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
     gap: 0 clamp(0.75rem, 2vw, 1.5rem);
     padding-bottom: 1rem;
     margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
     border-bottom: 2px solid currentColor;
-  }
-  .group-key {
-    font-family: var(--font-script);
-    font-size: clamp(3.5rem, 7vw, 6rem);
-    line-height: 0.8;
   }
   .group-title {
     font-size: clamp(1.25rem, 2.4vw, 2.2rem);
@@ -81,7 +76,7 @@ const groups = [
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2.5rem var(--gutter);
   }
   .tile-media {
@@ -106,7 +101,7 @@ const groups = [
     z-index: 2;
     display: grid;
     color: #fff;
-    font-size: clamp(1.15rem, 2vw, 1.9rem);
+    font-size: clamp(1.05rem, 1.55vw, 1.55rem);
   }
   .tile-cta {
     position: absolute;
@@ -136,9 +131,10 @@ const groups = [
   }
   .tile-client { font-weight: 600; }
   .tile-role { opacity: 0.7; text-align: right; }
-  @media (max-width: 760px) {
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
     .grid { grid-template-columns: minmax(0, 1fr); }
-    .group-head { grid-template-columns: auto minmax(0, 1fr); }
-    .group-count { grid-column: 2; }
   }
 </style>

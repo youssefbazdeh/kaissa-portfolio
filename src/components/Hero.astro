@@ -1,45 +1,87 @@
 ---
 import site from '../data/site.json';
+const base = import.meta.env.BASE_URL;
+const src = (p?: string) => (p && p.startsWith('/') ? base + p.slice(1) : p);
+const photo = site.heroPhoto;
 ---
 
 <section class="hero wrap" aria-label="Intro">
-  <h1 class="display hero-title" data-reveal-lines>
-    {site.heroLines.map((line, i) => (
-      <span class:list={['line', `l${i}`]}><span>{line}</span></span>
-    ))}
-  </h1>
-  <p class="script hero-script" data-script aria-hidden="true">{site.heroScript}</p>
-  <p class="hero-lead">{site.bioLead}</p>
+  <div class="hero-text">
+    <h1 class="display hero-title" data-reveal-lines aria-label={`${site.heroLines.join(' ')} ${site.heroScript}`}>
+      {site.heroLines.map((line, i) => (
+        <span class:list={['line', `l${i}`]}><span>{line}</span></span>
+      ))}
+    </h1>
+    <p class="script hero-script" data-script aria-hidden="true">{site.heroScript}</p>
+    <p class="hero-lead">{site.heroLead}</p>
+  </div>
+
+  {photo && (
+    <figure class="hero-photo" data-fade>
+      <div class="hero-photo-media">
+        <img src={src(photo.image)} alt={photo.alt} loading="eager" decoding="async" />
+      </div>
+      {photo.caption && <figcaption>{photo.caption}</figcaption>}
+    </figure>
+  )}
 </section>
 
 <style>
   .hero {
     position: relative;
     min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
     padding-top: 6rem;
+    padding-bottom: 3rem;
   }
-  .hero-title { font-size: var(--display-xl); }
+  .hero-text { position: relative; }
+  .hero-title { font-size: clamp(2.25rem, 7.4vw, 8rem); }
   /* Stagger like the reference: first line pushed right. */
-  .l0 { padding-left: 12vw; }
+  .l0 { padding-left: 8vw; }
   .hero-script {
-    position: absolute;
-    right: var(--gutter);
-    top: 58%;
-    font-size: clamp(2.5rem, 7vw, 7.5rem);
+    margin-top: -0.15em;
+    margin-left: 22%;
+    font-size: clamp(2.6rem, 6.5vw, 7rem);
+    line-height: 1.1;
     transform: rotate(-6deg);
+    transform-origin: left center;
   }
   .hero-lead {
-    margin-top: 2.5rem;
-    max-width: 22ch;
-    font-size: var(--text-s);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 44ch;
+    font-size: var(--text-l);
     font-weight: 500;
-    text-transform: uppercase;
+    line-height: 1.55;
   }
-  @media (max-width: 640px) {
+
+  /* Polaroid frame, same as the "Hey there!" photo on the About page. */
+  .hero-photo {
+    margin: 0;
+    width: clamp(14rem, 26vw, 23rem);
+    padding: clamp(0.7rem, 1.1vw, 1rem) clamp(0.7rem, 1.1vw, 1rem) 0;
+    background: #fff;
+    box-shadow: 0 30px 60px -28px rgba(0, 30, 110, 0.45), 0 0 0 1px var(--line);
+    transform: rotate(4deg);
+    transition: transform 0.6s var(--ease-out);
+  }
+  .hero-photo:hover { transform: rotate(0deg) scale(1.02); }
+  .hero-photo-media { aspect-ratio: 4 / 5; overflow: hidden; }
+  .hero-photo-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .hero-photo figcaption {
+    padding: 0.8rem 0 1rem;
+    text-align: center;
+    font-family: var(--font-script);
+    font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+    line-height: 1;
+  }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: minmax(0, 1fr); align-content: center; }
     .l0 { padding-left: 0; }
-    .hero-script { top: auto; bottom: 22%; }
+    .hero-script { margin-left: 30%; }
+    .hero-photo { justify-self: center; width: min(68vw, 18rem); }
   }
 </style>

@@ -11,6 +11,7 @@ interface Props {
     embed?: string;
     alt?: string;
     label?: string;
+    controls?: boolean;
   };
   tone?: string;
   class?: string;
@@ -19,7 +20,17 @@ interface Props {
 const { media = {}, tone = 'var(--accent)', class: cls = '', eager = false } = Astro.props;
 ---
 
-{media.video ? (
+{media.video && media.controls ? (
+  <video
+    class:list={['media', cls]}
+    src={media.video}
+    poster={media.poster}
+    controls
+    playsinline
+    preload="none"
+    data-solo
+  />
+) : media.video ? (
   <video
     class:list={['media', cls]}
     src={media.video}
@@ -60,4 +71,14 @@ const { media = {}, tone = 'var(--accent)', class: cls = '', eager = false } = A
     object-fit: cover;
     border: 0;
   }
+  video[controls] { background: #000; }
 </style>
+
+<script>
+  // Only one video with sound plays at a time.
+  document.addEventListener('play', (e) => {
+    const t = e.target as HTMLVideoElement;
+    if (!t.matches?.('video[data-solo]')) return;
+    document.querySelectorAll<HTMLVideoElement>('video[data-solo]').forEach((v) => v !== t && v.pause());
+  }, true);
+</script>

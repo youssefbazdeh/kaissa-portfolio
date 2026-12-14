@@ -4,7 +4,6 @@ import Base from '../../layouts/Base.astro';
 import TopBar from '../../components/TopBar.astro';
 import PageHead from '../../components/PageHead.astro';
 import WorksGrid from '../../components/WorksGrid.astro';
-import Freestyle from '../../components/Freestyle.astro';
 import Archive from '../../components/Archive.astro';
 
 const projects = (await getCollection('projects', (p) => !p.data.draft))
@@ -21,7 +20,6 @@ const projects = (await getCollection('projects', (p) => !p.data.draft))
       intro="Campaigns, content and events I've written, conceptualized and brought to life."
     />
     <WorksGrid projects={projects} />
-    <Freestyle />
     <Archive />
   </main>
 </Base>
