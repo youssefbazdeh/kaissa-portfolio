@@ -32,11 +32,6 @@ const Heading = page ? 'h1' : 'h2';
       </dl>
     </div>
   )}
-
-  <div class="topics">
-    <span class="label">{c.topicsLabel}</span>
-    <ul>{c.topics.map((t) => <li>{t}</li>)}</ul>
-  </div>
 </section>
 
 <style>
@@ -96,7 +91,7 @@ const Heading = page ? 'h1' : 'h2';
   .details a:hover { opacity: 0.6; }
   .todo { color: var(--muted); }
   @media (max-width: 760px) {
-    .topics, .details { grid-template-columns: 1fr; }
+    .details { grid-template-columns: 1fr; }
     .c1 { padding-left: 0; }
   }
 </style>
