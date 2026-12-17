@@ -32,9 +32,10 @@ sections:
       - { image: /media/pj/sama-feed-1.jpg, alt: "Sama Tunis feed: dishes and cocktails in warm tones" }
       - { image: /media/pj/sama-feed-2.jpg, alt: "Sama Tunis feed: the rooftop, palm trees and cocktails" }
       - { image: /media/pj/sama-feed-3.jpg, alt: "Sama Tunis feed: green plants, citrus and cocktails" }
-      - { image: /media/pj/sama-reel-1.jpg, alt: "Reel: a spritz poured over ice" }
+      - { video: /media/pj/sama-reel-1-video.mp4, poster: /media/pj/sama-reel-1.jpg, alt: "Reel: a spritz poured over ice at sunset" }
       - { image: /media/pj/sama-reel-2.jpg, alt: "Reel: hanging a framed artwork on an orange wall" }
-      - { image: /media/pj/sama-reel-3.jpg, alt: "Reel: Delivering the perfect color palette at Sama" }
+      - { video: /media/pj/sama-reel-3-video.mp4, poster: /media/pj/sama-reel-3.jpg, alt: "Reel: Delivering the perfect color palette at Sama" }
+      - { video: /media/pj/sama-reel-4.mp4, poster: /media/pj/sama-reel-4.jpg, alt: "Reel: an afterwork with a view at Sama" }
       - { image: /media/pj/sama-post-1a.jpg, alt: "Post: Un afterwork au rooftop" }
       - { image: /media/pj/sama-post-2a.jpg, alt: "Post: One more drink, a love confession" }
       - { image: /media/pj/sama-post-3a.jpg, alt: "Post: Next round on me, a love confession" }
@@ -67,5 +68,14 @@ sections:
     items:
       - { image: /media/pj/doublevie-feed-1.jpg, alt: "Double Vie feed: red, blue and yellow summer stripes" }
       - { image: /media/pj/doublevie-feed-2.jpg, alt: "Double Vie feed: string lights, cocktails and citrus" }
-      - { image: /media/pj/doublevie-reel.jpg, alt: "Reel: the Double Vie neon sign in the sun" }
+      - { video: /media/pj/doublevie-reel-video.mp4, poster: /media/pj/doublevie-reel.jpg, alt: "Reel: the Double Vie neon sign in the sun" }
+
+  - type: list
+    heading: "Cosmitto"
+    lead: "A coffee club built around its passionate baristas. The content focused on the craft behind every cup, iced lattes and signature drinks, and the easy weekend rituals that bring people back."
+    mediaRatio: "9 / 16"
+    media:
+      - { video: /media/pj/coffee/iced-latte.mp4, poster: /media/pj/coffee/iced-latte.jpg, alt: "Reel: a barista building an iced latte at Cosmitto" }
+      - { video: /media/pj/coffee/baristas.mp4, poster: /media/pj/coffee/baristas.jpg, alt: "Reel: Cosmitto's baristas at work" }
+      - { video: /media/pj/coffee/weekend.mp4, poster: /media/pj/coffee/weekend.jpg, alt: "Reel: weekend plans at Cosmitto, iced matcha and breakfast" }
 ---
